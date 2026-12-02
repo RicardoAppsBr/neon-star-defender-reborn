@@ -1,0 +1,86 @@
+
+> neon-star-defender-alpha1@4.0.0-alpha.1 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: speed limit and diagonal
+ok 1 - speed limit and diagonal
+  ---
+  duration_ms: 11.594998
+  type: 'test'
+  ...
+# Subtest: bounds
+ok 2 - bounds
+  ---
+  duration_ms: 1.540286
+  type: 'test'
+  ...
+# Subtest: swept hit and miss
+ok 3 - swept hit and miss
+  ---
+  duration_ms: 0.23461
+  type: 'test'
+  ...
+# Subtest: stationary collision
+ok 4 - stationary collision
+  ---
+  duration_ms: 0.187959
+  type: 'test'
+  ...
+# Subtest: fixed step
+ok 5 - fixed step
+  ---
+  duration_ms: 3.492804
+  type: 'test'
+  ...
+# Subtest: catchup cap
+ok 6 - catchup cap
+  ---
+  duration_ms: 0.414739
+  type: 'test'
+  ...
+# Subtest: pool bounded and reused
+ok 7 - pool bounded and reused
+  ---
+  duration_ms: 0.690227
+  type: 'test'
+  ...
+# Subtest: damage immunity and end
+ok 8 - damage immunity and end
+  ---
+  duration_ms: 0.625311
+  type: 'test'
+  ...
+# Subtest: spawn and autofire
+ok 9 - spawn and autofire
+  ---
+  duration_ms: 4.263201
+  type: 'test'
+  ...
+# Subtest: reset
+ok 10 - reset
+  ---
+  duration_ms: 3.443131
+  type: 'test'
+  ...
+# Subtest: resize
+ok 11 - resize
+  ---
+  duration_ms: 3.324428
+  type: 'test'
+  ...
+# Subtest: deterministic simulation finite
+ok 12 - deterministic simulation finite
+  ---
+  duration_ms: 120.214905
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 523.610367

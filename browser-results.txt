@@ -1,0 +1,1 @@
+Teste Chromium/Playwright bloqueado: net::ERR_BLOCKED_BY_ADMINISTRATOR ao acessar servidor HTTP local. Nenhum teste de navegador concluído.
