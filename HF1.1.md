@@ -1,0 +1,2 @@
+# Test Reliability Patch
+Previous run 47548300977 failed at npm test; browser and ZIP skipped. Detailed log unavailable through connector. Static inspection identified mock stop() firing onended immediately even for scheduled stop. Mock now distinguishes scheduled stop from immediate stop; verifies cleanup on pause. HTTP readiness check added before browser test. Runtime unchanged. 22 unit tests and one browser test scheduled. Results pending CI; no manual audio claims. Main and Pages not modified.
