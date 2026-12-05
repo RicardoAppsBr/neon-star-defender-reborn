@@ -1,0 +1,42 @@
+ # VAL-NSD-ALPHA-0021
+All criteria pending until evidence is recorded. Record device/browser, build, result, evidence, date. No fabricated results.
+- A01: Audio unlock — Pending
+- A02: Player shot — Pending
+- A03: Scout shot — Pending
+- A04: Striker shot — Pending
+- A05: Titan shot — Pending
+- A06: Explosions — Pending
+- A07: Impact — Pending
+- A08: Damage — Pending
+- A09: Game over — Pending
+- A10: UI sounds — Pending
+- A11: Music playback — Pending
+- A12: Music continuity — Pending
+- A13: Space theme — Pending
+- A14: Mix balance — Pending
+- A15: No audible distortion — Pending
+- A16: Five minute comfort — Pending
+- A17: Audio panel — Pending
+- A18: Master volume — Pending
+- A19: Music volume — Pending
+- A20: SFX volume — Pending
+- A21: Mute — Pending
+- A22: Unmute — Pending
+- A23: Volume persistence — Pending
+- A24: Mute persistence — Pending
+- A25: Android — Pending
+- A26: Desktop — Pending
+- A27: Pause silence — Pending
+- A28: Resume — Pending
+- A29: Background silence — Pending
+- A30: No duplicate audio — Pending
+- A31: Five minute stability — Pending
+- A32: FPS comparison — Pending
+- A33: Controls — Pending
+- A34: Score and kills — Pending
+- A35: Enemy classes — Pending
+- A36: Voice cap — Pending
+- A37: Runtime regression tests — Pending
+- A38: ZIP integrity and contents — Pending
+- A39: Previous versions — Pending
+- A40: No critical failures — Pending

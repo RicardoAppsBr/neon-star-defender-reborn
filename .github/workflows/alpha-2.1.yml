@@ -14,10 +14,15 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: node --check main-a21.js && node --check audio-a21.js && node --check core-a21.js
-      - run: zip alpha-2.1.zip index.html *-a21.js style-a21.css input-a2-hotfix-1.js render-a2-hotfix-1.js AUDIO.md package.json core.js core.test.js audio.test.js
-      - run: unzip -t alpha-2.1.zip
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8080 &
+          npx playwright test browser-a21.spec.js --workers=1
+      - run: node --check main-a21-hf1.js && node --check audio-a21-hf1.js && node --check core-a21.js
+      - run: zip alpha-2.1-hf1.zip index.html core-a21.js main-a21-hf1.js audio-a21-hf1.js style-a21.css input-a2-hotfix-1.js render-a2-hotfix-1.js AUDIO.md VAL-NSD-ALPHA-0021.md browser-a21.spec.js package.json core.js core.test.js audio.test.js
+      - run: unzip -t alpha-2.1-hf1.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: neon-star-defender-alpha-2.1
-          path: alpha-2.1.zip
+          name: neon-star-defender-alpha-2.1-hf1
+          path: alpha-2.1-hf1.zip
