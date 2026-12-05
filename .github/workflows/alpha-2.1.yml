@@ -7,24 +7,53 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - run: npm test
-      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: |
+          mkdir -p evidence
+          npm test | tee evidence/unit-tests.txt
+      - name: Audit previous test dependencies
+        run: |
+          mkdir -p evidence
+          mkdir -p /tmp/nsd-old-audit
+          cd /tmp/nsd-old-audit
+          npm init -y >/dev/null
+          npm install --package-lock-only --ignore-scripts --no-audit @playwright/test@1.51.1
+          npm audit --json > "$GITHUB_WORKSPACE/evidence/npm-audit-old.json" || test "$?" -eq 1
+      - run: npm install --save-dev --save-exact --ignore-scripts --no-audit @playwright/test@1.56.1
+      - name: Audit updated test dependencies
+        run: |
+          npm audit --json > evidence/npm-audit-new.json || test "$?" -eq 1
+          npm audit --audit-level=high
+      - name: Record environment
+        run: |
+          node --version | tee evidence/environment.txt
+          npm --version | tee -a evidence/environment.txt
+          npx playwright --version | tee -a evidence/environment.txt
+          cat /etc/os-release >> evidence/environment.txt
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8080 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8080/ >/dev/null
-          npx playwright test browser-a21.spec.js --workers=1
+          npx playwright test browser-a21.spec.js --workers=1 | tee evidence/browser-tests.txt
       - run: node --check main-a21-hf1.js && node --check audio-a21-hf1.js && node --check core-a21.js
-      - run: zip alpha-2.1-hf1.1.zip index.html core-a21.js main-a21-hf1.js audio-a21-hf1.js style-a21.css input-a2-hotfix-1.js render-a2-hotfix-1.js AUDIO.md HF1.1.md VAL-NSD-ALPHA-0021.md browser-a21.spec.js package.json core.js core.test.js audio.test.js
-      - run: unzip -t alpha-2.1-hf1.1.zip
+      - run: zip alpha-2.1-hf1.2.zip index.html core-a21.js main-a21-hf1.js audio-a21-hf1.js style-a21.css input-a2-hotfix-1.js render-a2-hotfix-1.js AUDIO.md HF1.1.md HF1.2.md VAL-NSD-ALPHA-0021.md browser-a21.spec.js package.json package-lock.json core.js core.test.js audio.test.js
+      - run: |
+          unzip -t alpha-2.1-hf1.2.zip | tee evidence/zip-integrity.txt
+          sha256sum alpha-2.1-hf1.2.zip | tee evidence/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: neon-star-defender-alpha-2.1-hf1.1
-          path: alpha-2.1-hf1.1.zip
+          name: neon-star-defender-alpha-2.1-hf1.2
+          path: |
+            alpha-2.1-hf1.2.zip
+            evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hf1.2-audit-evidence
+          path: evidence/
