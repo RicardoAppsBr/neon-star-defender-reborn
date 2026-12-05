@@ -1,8 +1,8 @@
 {
-  "name": "neon-star-defender-alpha2",
-  "version": "4.0.0-alpha.2",
+  "name": "neon-star-defender-alpha21",
+  "version": "4.0.0-alpha.2.1",
   "type": "module",
   "scripts": {
-    "test": "node --test core.test.js"
+    "test": "node --test core.test.js audio.test.js"
   }
 }

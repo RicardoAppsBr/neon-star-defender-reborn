@@ -1,0 +1,23 @@
+name: Alpha 2.1 tests
+on:
+  push:
+    branches: [alpha-2.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node --check main-a21.js && node --check audio-a21.js && node --check core-a21.js
+      - run: zip alpha-2.1.zip index.html *-a21.js style-a21.css input-a2-hotfix-1.js render-a2-hotfix-1.js AUDIO.md package.json core.js core.test.js audio.test.js
+      - run: unzip -t alpha-2.1.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neon-star-defender-alpha-2.1
+          path: alpha-2.1.zip
