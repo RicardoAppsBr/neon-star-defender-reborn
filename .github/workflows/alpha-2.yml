@@ -14,7 +14,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: zip alpha-2.zip index.html style.css main.js core.js input.js render.js core.test.js package.json README.md CHECKLIST.md
+      - run: cmp core.js core-a2-hotfix-1.js && cmp render.js render-a2-hotfix-1.js && cmp input.js input-a2-hotfix-1.js && node --check main-a2-hotfix-1.js
+      - run: zip alpha-2.zip index.html *-a2-hotfix-1.js *-a2-hotfix-1.css core.js core.test.js package.json README.md CHECKLIST.md HOTFIX.md
       - uses: actions/upload-artifact@v4
         with:
           name: neon-star-defender-alpha-2
