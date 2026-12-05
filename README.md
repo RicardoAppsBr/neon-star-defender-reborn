@@ -1,21 +1,5 @@
-# Neon Star Defender 4.0.0-alpha.1 — Core Engine Prototype
-Protótipo experimental independente. Não homologado para publicação.
+# Neon Star Defender 4.0.0-alpha.2 — Visual & Combat Evolution
 
-## Executar
-Extraia o ZIP em uma pasta nova. No Windows, com Python instalado, abra o terminal nessa pasta e execute `python -m http.server 8000`. Abra http://localhost:8000 no Chrome. Alternativamente publique os arquivos em um repositório GitHub Pages separado, com index.html na raiz. Não substitua o repositório de produção 3.3.3. Módulos ES exigem servidor HTTP; abrir index.html diretamente pode falhar. No Android, acesse a URL do ambiente de teste pelo Chrome.
+Experimental branch only. Alpha 1 baseline: 7c764e82f041f856739604112b7b70a0d9187078. No ads, SDK, save migration or commercial release.
 
-## Controles
-WASD/setas ou pressione e arraste no campo de combate; disparo automático. Pause/Resume interrompe a simulação; perda de foco pausa. Três pontos de vida; 100 pontos por inimigo destruído por disparo. Retry reinicia a partida.
-
-## Arquitetura
-- core.js: estado, relógio fixo 60 Hz, movimentação com velocidade 345 (valor reaproveitado da configuração Vanguard 3.3.3), colisão segmento-círculo, inimigos, projéteis e pool de 240 partículas.
-- input.js: teclado e Pointer Events convertidos em alvo comum; velocidade limitada no núcleo.
-- render.js: Canvas 2D, nave geométrica original desenhada por código, estrelas em paralaxe simples, cenário único, resolução ajustada à tela e DPR limitado a 2.
-- main.js: ciclo requestAnimationFrame, pausa, interface e diagnóstico de FPS médio em janelas de aproximadamente 0,5 s.
-- Clock limita recuperação a 6 passos por quadro; sob carga a simulação pode ficar mais lenta. Colisão varrida considera alvo na posição atual, não movimento relativo contínuo. Área lógica varia de 300 a 1600 de largura, altura 800; equilíbrio entre telas ainda não validado.
-
-## Testes
-Node 22: `npm test` (sem dependências externas). 12 testes passaram; log em tests/node-results.txt. Browser: `python tests/browser.py` exige Playwright e Chromium; ajuste caminho do executável conforme instalação. Tentativa bloqueada pelo ambiente (ERR_BLOCKED_BY_ADMINISTRATOR); nenhum teste de navegador concluído. Não há medições reais de FPS, latência ou memória.
-
-## Preservação e escopo
-ZIP 3.3.3 original não alterado: SHA-256 antes e depois 546267eb3dea7bc79e4167ef306b89854e405136ab4a25ad67bec1023ce43154. Inspecionada configuração original de nave e Canvas. Reconstrução do núcleo; reaproveitamento de serviços antigos adiado. Sem áudio, SDK, persistência, Overdrive, chefes ou migração nesta alpha. Interface em inglês; documentação em português. Nenhum recurso gráfico externo. Não é garantia de exclusividade artística ou aprovação comercial.
+Run over HTTP (e.g. `python -m http.server 8000`), open index.html. WASD/arrows or drag; autofire. Pause and resume; FX High/Low changes DPR, stars, nebula and particle emission. Node 22: `npm test`. All runtime files are at root. Procedural original Canvas geometry, no external art assets. Scout 2 HP/100 points/1 projectile; Striker 3/250/3; Titan 6/500/5. Fixed 60 Hz simulation, caps: 48 enemies, 160 player shots, 320 hostile shots, 240 particles. Balance and performance are provisional. Overdrive and sector progression deferred. See CHECKLIST.md. No manual or CI result claimed here; old Alpha 1 evidence does not validate Alpha 2.
