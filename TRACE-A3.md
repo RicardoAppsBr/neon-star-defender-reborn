@@ -1,0 +1,34 @@
+# Traceability — provisional
+27 existing runtime unit cases + 32 additional unit cases + 1 browser case = 60 declared cases. This is a revised suite composition, not the original 20/15/10/15 allocation. Full original requirement mapping remains pending.
+- A3-28: initial energy — quality-a3.test.js
+- A3-29: initial phase — quality-a3.test.js
+- A3-30: invalid gain — quality-a3.test.js
+- A3-31: negative gain — quality-a3.test.js
+- A3-32: ready flag — quality-a3.test.js
+- A3-33: active gain blocked — quality-a3.test.js
+- A3-34: active boundary — quality-a3.test.js
+- A3-35: cooldown boundary — quality-a3.test.js
+- A3-36: large tick — quality-a3.test.js
+- A3-37: negative tick — quality-a3.test.js
+- A3-38: invalid tick — quality-a3.test.js
+- A3-39: reset active — quality-a3.test.js
+- A3-40: normal modifiers — quality-a3.test.js
+- A3-41: cooldown activation — quality-a3.test.js
+- A3-42: game over activation — quality-a3.test.js
+- A3-43: active damage accepted — quality-a3.test.js
+- A3-44: normal projectile — quality-a3.test.js
+- A3-45: active speed — quality-a3.test.js
+- A3-46: combo expiry — quality-a3.test.js
+- A3-47: opening scout — quality-a3.test.js
+- A3-48: middle striker — quality-a3.test.js
+- A3-49: late titan — quality-a3.test.js
+- A3-50: warning ring state — quality-a3.test.js
+- A3-51: float expiry — quality-a3.test.js
+- A3-52: float reset — quality-a3.test.js
+- A3-53: audio defaults — quality-a3.test.js
+- A3-54: audio invalid mute — quality-a3.test.js
+- A3-55: audio null — quality-a3.test.js
+- A3-56: audio cue ready — quality-a3.test.js
+- A3-57: audio cue start — quality-a3.test.js
+- A3-58: audio cue end — quality-a3.test.js
+- A3-59: audio cue shot — quality-a3.test.js

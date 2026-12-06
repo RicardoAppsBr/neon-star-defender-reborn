@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {AudioEngine,settings} from './audio-a3.js';import {Game,STEP} from './core-a21.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {AudioEngine,settings} from './audio-a3.js';import {Game,STEP} from './core-a3.js';
 test('settings clamp and invalid values',()=>{assert.deepEqual(settings({master:2,music:-1,sfx:NaN,mute:true}),{master:1,music:0,sfx:.7,mute:true})});
 test('storage roundtrip',()=>{let v;let s={getItem:()=>v,setItem:(k,x)=>v=x};let a=new AudioEngine(s);a.set('music',.2);a.set('mute',true);assert.equal(new AudioEngine(s).pref.music,.2);assert.equal(new AudioEngine(s).pref.mute,true)});
 test('storage failure and no audio support',async()=>{let a=new AudioEngine(undefined,null);assert.equal(await a.unlock(),false);a.set('master',.1);a.play(true);a.event('shot');a.tick()});

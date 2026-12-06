@@ -18,7 +18,7 @@ jobs:
       - run: |
           mkdir -p evidence
           npm test | tee evidence/regression.txt
-          node --test overdrive-a3.test.js core-a3.test.js audio-a3.test.js | tee evidence/alpha3.txt
+          node --test overdrive-a3.test.js core-a3.test.js audio-a3.test.js quality-a3.test.js | tee evidence/alpha3.txt
           node --check main-a3.js
       - run: npm install --save-dev --save-exact --ignore-scripts @playwright/test@1.56.1
       - run: npm audit --audit-level=high | tee evidence/audit.txt
@@ -28,7 +28,7 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/ && break; sleep 1; done
           npx playwright test browser-a3.spec.js --workers=1 | tee evidence/browser.txt
       - run: |
-          zip alpha-3.zip index.html *-a3.js style-a3.css input-a2-hotfix-1.js render-a2-hotfix-1.js browser-a3.spec.js *-a3.test.js ALPHA3.md VAL-NSD-ALPHA-003.md package.json package-lock.json
+          zip alpha-3.zip index.html *-a3.js style-a3.css input-a2-hotfix-1.js render-a2-hotfix-1.js browser-a3.spec.js *-a3.test.js ALPHA3.md VAL-NSD-ALPHA-003.md RISKS-A3.md TRACE-A3.md package.json package-lock.json
           unzip -t alpha-3.zip | tee evidence/zip.txt
           sha256sum alpha-3.zip | tee evidence/SHA256SUMS
       - uses: actions/upload-artifact@v4
