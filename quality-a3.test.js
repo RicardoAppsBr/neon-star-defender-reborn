@@ -19,3 +19,12 @@ for(const [kind,energy] of Object.entries({Scout:8,Striker:15,Titan:25}))test('X
 test('X68 fifth combo bonus',()=>{let g=new Game();g.combo=4;g.comboTime=4;kill(g,'Scout');assert.equal(g.od.energy,18);assert.equal(g.score,125)});
 test('X69 tenth combo bonus',()=>{let g=new Game();g.combo=9;g.comboTime=4;kill(g,'Scout');assert.equal(g.od.energy,23);assert.equal(g.score,150)});
 test('X70 no repeated milestone bonus',()=>{let g=new Game();g.combo=5;g.comboTime=4;kill(g,'Scout');assert.equal(g.od.energy,8)});
+
+const enemyFixture=(kind='Titan')=>({...TYPES[kind],kind,x:40,y:100,phase:0,fire:100});
+const shotFixture=()=>({x:400,y:300,vy:0,r:3,damage:1});
+const hostileFixture=()=>({x:400,y:300,vx:0,vy:0,r:5});
+test('X71 enemy cap blocks spawn and permits refill',()=>{let g=new Game();g.enemies=Array.from({length:48},()=>enemyFixture());g.fire=100;g.tick(STEP,g.player);assert.equal(g.enemies.length,48);g.enemies.pop();g.spawn=0;g.tick(STEP,g.player);assert.equal(g.enemies.length,48)});
+test('X72 normal shot cap blocks and permits refill',()=>{let g=new Game();g.spawn=100;g.shots=Array.from({length:160},shotFixture);g.tick(STEP,g.player);assert.equal(g.shots.length,160);g.shots.pop();g.fire=0;g.tick(STEP,g.player);assert.equal(g.shots.length,160)});
+test('X73 triple shot respects cap with one free slot',()=>{let g=new Game();g.spawn=100;g.shots=Array.from({length:159},shotFixture);g.od.gain(100);g.activate();g.tick(STEP,g.player);assert.equal(g.shots.length,160);assert.equal(g.shots.at(-1).damage,1.5)});
+test('X74 hostile cap with simultaneous Titan attacks',()=>{let g=new Game();g.spawn=100;g.fire=100;g.hostile=Array.from({length:319},hostileFixture);g.enemies=Array.from({length:3},()=>({...enemyFixture(),fire:0}));g.tick(STEP,g.player);assert.equal(g.hostile.length,320);g.enemies.forEach(e=>e.fire=0);g.tick(STEP,g.player);assert.equal(g.hostile.length,320)});
+test('X75 integrated modifiers restore after active phase',()=>{let g=new Game();g.spawn=100;g.od.gain(100);g.activate();g.tick(STEP,g.player);assert.equal(g.shots.length,3);g.od.tick(8);g.shots=[];g.fire=0;g.tick(STEP,g.player);assert.equal(g.player.speed,345);assert.equal(g.shots.length,1);assert.equal(g.shots[0].damage,1);assert.equal(g.fire,.16)});

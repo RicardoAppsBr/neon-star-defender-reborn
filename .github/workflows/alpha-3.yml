@@ -18,6 +18,7 @@ jobs:
       - run: mkdir -p evidence
       - run: npm ci --ignore-scripts
       - run: |
+          set -euo pipefail
           mkdir -p evidence
           npm run test:legacy | tee evidence/regression.txt
           npm test | tee evidence/alpha3.txt
