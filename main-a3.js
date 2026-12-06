@@ -1,6 +1,6 @@
 import {Game,Clock} from './core-a3.js';import {Input} from './input-a2-hotfix-1.js';import {Renderer} from './render-a3.js';
 import {AudioEngine} from './audio-a3.js';
-const $=id=>document.getElementById(id),canvas=$('game'),g=new Game(),clock=new Clock(),input=new Input(canvas),renderer=new Renderer(canvas);let mode='menu',last=performance.now(),frames=0,elapsed=0,fps=0;
+const $=id=>document.getElementById(id),canvas=$('game'),g=new Game(),clock=new Clock(),input=new Input(canvas),renderer=new Renderer(canvas);export {g};let mode='menu',last=performance.now(),frames=0,elapsed=0,fps=0;
 let storage;try{storage=localStorage}catch{}const audio=new AudioEngine(storage);g.onSound=(...args)=>audio.event(...args);
 for(const k of ['master','music','sfx']){const el=$(k);el.value=audio.pref[k]*100;const update=()=>{$(k+'Value').textContent=el.value+'%'};update();el.oninput=()=>{audio.set(k,Number(el.value)/100);update()}}
 $('mute').checked=audio.pref.mute;$('mute').onchange=()=>audio.set('mute',$('mute').checked);

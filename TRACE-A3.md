@@ -66,3 +66,5 @@ Suite principal: 20 Overdrive, 15 combate, 10 áudio, 15 navegador. quality-a3.t
 |RA8|Preview|A34 escuta|Pendente de homologação|
 |RA9|Cues Overdrive|A34 e testes cue|Pendente de homologação|
 |RA10|Limite e limpeza de vozes|voice cap, cleanup and limiter|Pendente de homologação|
+## Vínculos específicos adicionais
+RF3 → X65 (três classes); RF4 → X68–70; RF7 → X62; RF8 → X61; RF15 → X63–64; RF22 → X68–69. Acesso ao objeto Game via export ES module para preparar carga em testes; sem alteração de regras. Teste de toque em Chromium emulado não substitui Android real.

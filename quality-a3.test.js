@@ -14,3 +14,8 @@ test("A3-53 audio defaults",()=>{assert.deepEqual(settings(),{master:.65,music:.
 test("A3-54 audio invalid mute",()=>{assert.equal(settings({mute:1}).mute,false)});
 test("A3-55 audio null",()=>{assert.equal(settings(null).master,.65)});
 test("A3-59 audio cue shot",()=>{let a=new AudioEngine();let n=0;a.tone=()=>n++;a.event('odShot');assert.equal(n,1)});
+function kill(g,kind){g.spawn=100;g.fire=100;g.enemies=[{...TYPES[kind],kind,hp:1,x:100,y:100,phase:0,fire:100}];g.shots=[{x:100,y:100,vy:0,r:3,damage:1}];g.tick(STEP,g.player)}
+for(const [kind,energy] of Object.entries({Scout:8,Striker:15,Titan:25}))test('X65 energy '+kind,()=>{let g=new Game();kill(g,kind);assert.equal(g.od.energy,energy);assert.equal(g.kills,1)});
+test('X68 fifth combo bonus',()=>{let g=new Game();g.combo=4;g.comboTime=4;kill(g,'Scout');assert.equal(g.od.energy,18);assert.equal(g.score,125)});
+test('X69 tenth combo bonus',()=>{let g=new Game();g.combo=9;g.comboTime=4;kill(g,'Scout');assert.equal(g.od.energy,23);assert.equal(g.score,150)});
+test('X70 no repeated milestone bonus',()=>{let g=new Game();g.combo=5;g.comboTime=4;kill(g,'Scout');assert.equal(g.od.energy,8)});
