@@ -1,2 +1,2 @@
-# Alpha 3 — initial integration
-Overdrive: 100 energy, 8 seconds active, 5 seconds cooldown. Space or button. Combo window 4 seconds. Audio defaults and percentage labels. Experimental, not homologated. Pending: enemy telegraphs, richer visual effects, first-minute tuning, full 60-case test plan, device benchmarks and 50 acceptance criteria. Historical tests exercise historical modules; new tests exercise initial Alpha 3 integration. No deployment workflow.
+# Alpha 3 — combat refinement
+Overdrive energy 100, active 8s, cooldown 5s. Projectiles retain damage assigned at launch. Scout-only opening until 15s, Striker introduced thereafter, Titan eligible after 50s. Warning rings before enemy fire; floating score and gold Overdrive ship accents. These timings are provisional pending playtesting. Runtime regression tests adapted from Alpha 2.1. No deployment. Remaining: full 60-case traceability, lockfile, manual performance and acceptance.

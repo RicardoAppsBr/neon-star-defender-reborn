@@ -1,0 +1,2 @@
+# Acceptance protocol — Alpha 3
+All criteria pending formal acceptance. Test on Android Chrome and desktop Chrome, portrait and landscape. Verify energy, kill gains, combo bonuses, damage, activation, timers, cooldown, reset, pause, three shots, speed, score, enemy patterns, warning rings, floating score, audio cues, percentages, defaults, persistence, first-minute pacing, 15-minute stability, FPS, package integrity and preserved branches. Record actual observations; do not infer acceptance from CI. Full numbered 50-criterion mapping pending.

@@ -1,4 +1,4 @@
-import {Game,Clock} from './core-a3.js';import {Input} from './input-a2-hotfix-1.js';import {Renderer} from './render-a2-hotfix-1.js';
+import {Game,Clock} from './core-a3.js';import {Input} from './input-a2-hotfix-1.js';import {Renderer} from './render-a3.js';
 import {AudioEngine} from './audio-a3.js';
 const $=id=>document.getElementById(id),canvas=$('game'),g=new Game(),clock=new Clock(),input=new Input(canvas),renderer=new Renderer(canvas);let mode='menu',last=performance.now(),frames=0,elapsed=0,fps=0;
 let storage;try{storage=localStorage}catch{}const audio=new AudioEngine(storage);g.onSound=(...args)=>audio.event(...args);
