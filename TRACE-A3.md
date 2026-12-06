@@ -34,3 +34,35 @@ IDs de requisitos reconstruídos pela ordem do planejamento; confirmar contra do
 |RF30|Regressão|Áudio + navegador + homologação|
 
 Suite principal: 20 Overdrive, 15 combate, 10 áudio, 15 navegador. quality-a3.test.js preservado como regressão suplementar, não contado nos 60.
+
+## Requisitos adicionais (IDs reconstruídos, validar com plano original)
+|ID|Requisito|Evidência prevista|Estado|
+|---|---|---|---|
+|RNF1|60 FPS ideal|A45|Pendente de homologação|
+|RNF2|30 FPS mínimo desejável|A45|Pendente de homologação|
+|RNF3|Impacto áudio ≤10%|A45|Pendente de homologação|
+|RNF4|32 vozes|voice cap|Pendente de homologação|
+|RNF5|240 partículas|particle cap|Pendente de homologação|
+|RNF6|48 inimigos|inspeção e teste cap|Pendente de homologação|
+|RNF7|160 tiros|inspeção e teste cap|Pendente de homologação|
+|RNF8|320 hostis|particle and hostile caps|Pendente de homologação|
+|RNF9|15 min por plataforma|A44|Pendente de homologação|
+|RNF10|Zero falhas críticas|A50|Pendente de homologação|
+|RNF11|Testes obrigatórios|A46|Pendente de homologação|
+|RNF12|Chrome Android e desktop|A40–41|Pendente de homologação|
+|RNF13|Retrato e paisagem|A42–43|Pendente de homologação|
+|RNF14|SHA256|A48|Pendente de homologação|
+|RNF15|Sem dependência runtime nova|package.json|Pendente de homologação|
+|RNF16|Preservar referências|A49|Pendente de homologação|
+|RNF17|FX Low|A45|Pendente de homologação|
+|RNF18|Reprodutibilidade|npm ci|Pendente de homologação|
+|RA1|Master|T51/T54|Pendente de homologação|
+|RA2|Music|T52/T55|Pendente de homologação|
+|RA3|Effects|T53|Pendente de homologação|
+|RA4|Mute|T57|Pendente de homologação|
+|RA5|Percentuais|T51–54|Pendente de homologação|
+|RA6|Defaults|T56|Pendente de homologação|
+|RA7|Persistência|T55/T57|Pendente de homologação|
+|RA8|Preview|A34 escuta|Pendente de homologação|
+|RA9|Cues Overdrive|A34 e testes cue|Pendente de homologação|
+|RA10|Limite e limpeza de vozes|voice cap, cleanup and limiter|Pendente de homologação|
