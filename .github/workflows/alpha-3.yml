@@ -18,7 +18,8 @@ jobs:
       - run: |
           mkdir -p evidence
           npm test | tee evidence/regression.txt
-          node --test overdrive-a3.test.js core-a3.test.js audio-a3.test.js quality-a3.test.js | tee evidence/alpha3.txt
+          node --test overdrive-a3.test.js core-a3.test.js audio-a3.test.js | tee evidence/alpha3.txt
+          node --test quality-a3.test.js | tee evidence/supplemental.txt
           node --check main-a3.js
       - run: npm install --save-dev --save-exact --ignore-scripts @playwright/test@1.56.1
       - run: npm audit --audit-level=high | tee evidence/audit.txt
