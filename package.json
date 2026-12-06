@@ -1,8 +1,12 @@
 {
-  "name": "neon-star-defender-alpha21",
-  "version": "4.0.0-alpha.2.1",
+  "name": "neon-star-defender-alpha3",
+  "version": "4.0.0-alpha.3",
   "type": "module",
   "scripts": {
-    "test": "node --test core.test.js audio.test.js"
+    "test": "node --test overdrive-a3.test.js core-a3.test.js audio-a3.test.js",
+    "test:legacy": "node --test core.test.js audio.test.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
   }
 }

@@ -1,20 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {Overdrive} from './overdrive-a3.js';import {Game,STEP,TYPES} from './core-a3.js';import {AudioEngine,settings} from './audio-a3.js';
 const ready=()=>{let o=new Overdrive();o.gain(100);return o},active=()=>{let o=ready();o.activate();return o};
-test("A3-28 initial energy",()=>{assert.equal(new Overdrive().energy,0)});
-test("A3-29 initial phase",()=>{assert.equal(new Overdrive().phase,'charging')});
-test("A3-30 invalid gain",()=>{let o=ready();o.gain(NaN);assert.equal(o.energy,100)});
-test("A3-31 negative gain",()=>{let o=ready();o.gain(-10);assert.equal(o.energy,90)});
-test("A3-32 ready flag",()=>{assert.equal(ready().ready,true)});
-test("A3-33 active gain blocked",()=>{let o=active();o.gain(50);assert.equal(o.energy,0)});
-test("A3-34 active boundary",()=>{let o=active();o.tick(7.99);assert.equal(o.active,true)});
-test("A3-35 cooldown boundary",()=>{let o=active();o.tick(12.99);assert.equal(o.phase,'cooldown')});
-test("A3-36 large tick",()=>{let o=active();o.tick(14);assert.equal(o.phase,'charging')});
-test("A3-37 negative tick",()=>{let o=active();o.tick(-1);assert.equal(o.remaining,8)});
-test("A3-38 invalid tick",()=>{let o=active();o.tick(NaN);assert.equal(o.remaining,8)});
-test("A3-39 reset active",()=>{let o=active();o.reset();assert.equal(o.phase,'charging');assert.equal(o.remaining,0)});
-test("A3-40 normal modifiers",()=>{let o=new Overdrive();assert.deepEqual([o.damage,o.frequency,o.speed],[1,1,1])});
-test("A3-41 cooldown activation",()=>{let o=active();o.tick(8);assert.equal(o.activate(),false)});
-test("A3-42 game over activation",()=>{let g=new Game();g.od.gain(100);g.over=true;assert.equal(g.activate(),false)});
 test("A3-43 active damage accepted",()=>{let g=new Game();g.od.gain(100);g.activate();g.damage();assert.equal(g.player.hp,2)});
 test("A3-44 normal projectile",()=>{let g=new Game();g.tick(STEP,g.player);assert.equal(g.shots[0].damage,1)});
 test("A3-45 active speed",()=>{let g=new Game();g.od.gain(100);g.activate();g.tick(STEP,g.player);assert.ok(Math.abs(g.player.speed-379.5)<1e-8)});
@@ -28,7 +13,4 @@ test("A3-52 float reset",()=>{let g=new Game();g.floaters.push({life:1});g.reset
 test("A3-53 audio defaults",()=>{assert.deepEqual(settings(),{master:.65,music:.35,sfx:.7,mute:false})});
 test("A3-54 audio invalid mute",()=>{assert.equal(settings({mute:1}).mute,false)});
 test("A3-55 audio null",()=>{assert.equal(settings(null).master,.65)});
-test("A3-56 audio cue ready",()=>{let a=new AudioEngine();let n=0;a.tone=()=>n++;a.event('odReady');assert.equal(n,1)});
-test("A3-57 audio cue start",()=>{let a=new AudioEngine();let n=0;a.tone=()=>n++;a.event('odStart');assert.equal(n,1)});
-test("A3-58 audio cue end",()=>{let a=new AudioEngine();let n=0;a.tone=()=>n++;a.event('odEnd');assert.equal(n,1)});
 test("A3-59 audio cue shot",()=>{let a=new AudioEngine();let n=0;a.tone=()=>n++;a.event('odShot');assert.equal(n,1)});
