@@ -1,0 +1,2 @@
+# Alpha 3 — initial integration
+Overdrive: 100 energy, 8 seconds active, 5 seconds cooldown. Space or button. Combo window 4 seconds. Audio defaults and percentage labels. Experimental, not homologated. Pending: enemy telegraphs, richer visual effects, first-minute tuning, full 60-case test plan, device benchmarks and 50 acceptance criteria. Historical tests exercise historical modules; new tests exercise initial Alpha 3 integration. No deployment workflow.

@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {Overdrive} from './overdrive-a3.js';import {Game} from './core-a3.js';
+test('energy bounds',()=>{let o=new Overdrive();o.gain(-10);assert.equal(o.energy,0);o.gain(200);assert.equal(o.energy,100)});
+test('activation gate and duplicate',()=>{let o=new Overdrive();o.gain(99);assert.equal(o.activate(),false);o.gain(1);assert.equal(o.activate(),true);assert.equal(o.activate(),false);assert.equal(o.energy,0)});
+test('duration cooldown and modifiers',()=>{let o=new Overdrive();o.gain(100);o.activate();assert.equal(o.damage,1.5);assert.equal(o.frequency,1.25);assert.equal(o.speed,1.1);o.tick(8);assert.equal(o.phase,'cooldown');assert.equal(o.damage,1);o.gain(100);assert.equal(o.energy,0);o.tick(5);assert.equal(o.phase,'charging')});
+test('game integration and reset',()=>{let g=new Game();g.od.gain(100);assert.equal(g.activate(),true);g.tick(1/60,g.player);assert.equal(g.shots.length,3);assert.equal(g.shots[0].damage,1.5);g.reset();assert.equal(g.od.energy,0);assert.equal(g.od.active,false)});
+test('damage resets combo and energy',()=>{let g=new Game();g.od.gain(50);g.combo=5;g.damage();assert.equal(g.combo,0);assert.equal(g.od.energy,40)});
