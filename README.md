@@ -1,6 +1,33 @@
 # Neon Star Defender 4.0.0-alpha.1 — Core Engine Prototype
 Protótipo experimental independente. Não homologado para publicação.
 
+## Requisitos técnicos
+
+### Execução do jogo
+
+- Navegador moderno com suporte a HTML5.
+- Suporte a Canvas 2D.
+- Suporte a JavaScript e módulos ES.
+- Servidor HTTP local ou hospedagem web.
+- Teclado ou dispositivo com suporte a Pointer Events.
+
+### Ambiente de desenvolvimento e testes
+
+- Node.js 22 para os testes automatizados.
+- Python para execução do servidor HTTP local.
+- Playwright e Chromium para os testes de navegador.
+
+### Compatibilidade e desempenho
+
+O protótipo foi projetado para execução em
+navegadores desktop e dispositivos móveis.
+
+Os requisitos mínimos de processador, memória RAM,
+resolução e desempenho ainda não foram homologados.
+
+A compatibilidade definitiva depende da conclusão
+dos testes técnicos e funcionais.
+
 ## Executar
 Extraia o ZIP em uma pasta nova. No Windows, com Python instalado, abra o terminal nessa pasta e execute `python -m http.server 8000`. Abra http://localhost:8000 no Chrome. Alternativamente publique os arquivos em um repositório GitHub Pages separado, com index.html na raiz. Não substitua o repositório de produção 3.3.3. Módulos ES exigem servidor HTTP; abrir index.html diretamente pode falhar. No Android, acesse a URL do ambiente de teste pelo Chrome.
 
@@ -20,6 +47,31 @@ Node 22: `npm test` (sem dependências externas). 12 testes passaram; log em tes
 ## Preservação e escopo
 ZIP 3.3.3 original não alterado: SHA-256 antes e depois 546267eb3dea7bc79e4167ef306b89854e405136ab4a25ad67bec1023ce43154. Inspecionada configuração original de nave e Canvas. Reconstrução do núcleo; reaproveitamento de serviços antigos adiado. Sem áudio, SDK, persistência, Overdrive, chefes ou migração nesta alpha. Interface em inglês; documentação em português. Nenhum recurso gráfico externo. Não é garantia de exclusividade artística ou aprovação comercial.
 
+## Status do desenvolvimento
+
+- Versão: 4.0.0-alpha.1.
+- Estágio: protótipo experimental.
+- Arquitetura: Core Engine Prototype.
+- Situação comercial: não homologado.
+
+### Recursos implementados
+
+- Núcleo de simulação.
+- Movimentação da nave.
+- Disparos automáticos.
+- Sistema de colisões.
+- Renderização Canvas 2D.
+- Controles por teclado e toque.
+- Sistema de pausa e reinício.
+
+### Validações pendentes
+
+- Testes automatizados de navegador.
+- Compatibilidade entre dispositivos.
+- Medições de desempenho.
+- Avaliação da experiência dos jogadores.
+- Auditoria técnica e de segurança.
+- Homologação comercial.
 
 ## Capturas de tela
 
