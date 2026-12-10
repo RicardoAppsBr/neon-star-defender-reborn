@@ -40,3 +40,21 @@ Imagens reais do protótipo experimental.
 ### Execução no Android
 
 ![Android](./neon-star-defender-reborn/docs/screenshots/android.png)
+
+
+## Licenciamento e propriedade intelectual
+
+Copyright © 2026 Ricardo (RicardoAppsBr).
+
+Todos os direitos reservados sobre os componentes
+originais de titularidade do autor.
+
+Consulte o arquivo [LICENSE](./LICENSE) para obter
+informações sobre os direitos e as condições de uso.
+
+Componentes de terceiros permanecem sujeitos às
+suas respectivas licenças.
+
+Este projeto encontra-se em fase experimental e
+não está homologado para distribuição comercial.
+
