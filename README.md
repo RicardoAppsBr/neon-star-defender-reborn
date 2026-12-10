@@ -20,22 +20,23 @@ Node 22: `npm test` (sem dependências externas). 12 testes passaram; log em tes
 ## Preservação e escopo
 ZIP 3.3.3 original não alterado: SHA-256 antes e depois 546267eb3dea7bc79e4167ef306b89854e405136ab4a25ad67bec1023ce43154. Inspecionada configuração original de nave e Canvas. Reconstrução do núcleo; reaproveitamento de serviços antigos adiado. Sem áudio, SDK, persistência, Overdrive, chefes ou migração nesta alpha. Interface em inglês; documentação em português. Nenhum recurso gráfico externo. Não é garantia de exclusividade artística ou aprovação comercial.
 
+
 ## Capturas de tela
 
 Imagens reais do protótipo experimental.
 
 ### Tela inicial
 
-![Tela inicial](./tela-inicial.png)
+![Tela inicial](./neon-star-defender-reborn/docs/screenshots/tela-inicial.png)
 
 ### Combate
 
-![Combate](./combate.png)
+![Combate](./neon-star-defender-reborn/docs/screenshots/combate.png)
 
 ### Sistema de pausa
 
-![Pausa](./pausa.png)
+![Pausa](./neon-star-defender-reborn/docs/screenshots/pausa.png)
 
 ### Execução no Android
 
-![Android](./android.png)
+![Android](./neon-star-defender-reborn/docs/screenshots/android.png)
