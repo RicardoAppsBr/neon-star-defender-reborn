@@ -1,6 +1,12 @@
 # Neon Star Defender 4.0.0-alpha.1 — Core Engine Prototype
 Protótipo experimental independente. Não homologado para publicação.
 
+## Demonstração experimental
+
+[Acessar demonstração do Neon Star Defender Reborn](https://ricardoappsbr.github.io/neon-star-defender-reborn/)
+
+Versão experimental destinada à avaliação técnica.
+Não representa uma versão comercial homologada.
 ## Requisitos técnicos
 
 ### Execução do jogo
