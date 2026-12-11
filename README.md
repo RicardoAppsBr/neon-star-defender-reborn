@@ -84,20 +84,16 @@ ZIP 3.3.3 original não alterado: SHA-256 antes e depois 546267eb3dea7bc79e4167e
 Imagens reais do protótipo experimental.
 
 ### Tela inicial
-
-![Tela inicial](./neon-star-defender-reborn/docs/screenshots/tela-inicial.png)
+![Tela inicial](./docs/screenshots/tela-inicial.png)
 
 ### Combate
-
-![Combate](./neon-star-defender-reborn/docs/screenshots/combate.png)
+![Combate](./docs/screenshots/combate.png)
 
 ### Sistema de pausa
-
-![Pausa](./neon-star-defender-reborn/docs/screenshots/pausa.png)
+![Pausa](./docs/screenshots/pausa.png)
 
 ### Execução no Android
-
-![Android](./neon-star-defender-reborn/docs/screenshots/android.png)
+![Android](./docs/screenshots/android.png)
 
 ## Licenciamento e propriedade intelectual
 
