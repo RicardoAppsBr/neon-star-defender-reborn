@@ -84,3 +84,214 @@ ok 12 - deterministic simulation finite
 # skipped 0
 # todo 0
 # duration_ms 523.610367
+
+
+============================================================
+NEON STAR DEFENDER REBORN
+REGISTRO COMPLEMENTAR DE TESTES UNITARIOS NODE.JS
+============================================================
+
+Projeto: Neon Star Defender Reborn
+Versao: 4.0.0-alpha.1
+Responsavel: RicardoAppsBr
+Auditoria: AUD-GITHUB-001
+Data da consolidacao: 11/12/2026
+Branch: refactor/modular
+
+O registro TAP original apresentado acima foi preservado.
+
+============================================================
+1. AMBIENTE DE VALIDACAO
+============================================================
+
+Sistema operacional: Windows 11
+Node.js: 26.14.0
+NPM: 11.21.3
+
+Comando utilizado:
+
+npm.cmd test
+
+Script definido no package.json:
+
+node --test tests/*.test.js
+
+Arquivo de testes:
+
+tests/core.test.js
+
+Modulo principal avaliado:
+
+src/core.js
+
+Dependencias externas NPM para os testes: nenhuma.
+
+============================================================
+2. RESULTADO HISTORICO ORIGINAL
+============================================================
+
+Data da execucao original: nao informada neste registro.
+
+Testes executados: 12
+Testes aprovados: 12
+Testes reprovados: 0
+Testes cancelados: 0
+Testes ignorados: 0
+Testes TODO: 0
+
+Duracao total: 523.610367 ms
+
+Resultado: APROVADO
+
+O registro TAP original permanece preservado.
+
+============================================================
+3. VALIDACAO P06-D
+============================================================
+
+Protocolo:
+AUD-GITHUB-001-F03-T02-P06-D
+
+Data: 11/12/2026
+
+Commit de referencia:
+a7d0b526f36be74d9c8c69184a022a742c308b65
+
+Comando: npm.cmd test
+
+Testes executados: 12
+Testes aprovados: 12
+Testes reprovados: 0
+Testes cancelados: 0
+Testes ignorados: 0
+Testes TODO: 0
+
+Duracao total: 181.3461 ms
+Codigo de saida: 0
+
+Resultado: APROVADO
+
+============================================================
+4. VALIDACAO P06-E-R06
+============================================================
+
+Protocolo:
+AUD-GITHUB-001-F03-T02-P06-E-R06
+
+Data: 11/12/2026
+
+Commit de referencia durante os testes:
+a7d0b526f36be74d9c8c69184a022a742c308b65
+
+A execucao ocorreu com a correcao local de browser.py,
+posteriormente registrada no commit:
+
+20042bd99533a8fe7d663418c9f81fe372f41ddf
+
+Comando: npm.cmd test
+
+Testes executados: 12
+Testes aprovados: 12
+Testes reprovados: 0
+Testes cancelados: 0
+Testes ignorados: 0
+Testes TODO: 0
+
+Duracao total: 402.8314 ms
+Codigo de saida: 0
+
+Resultado: APROVADO
+
+============================================================
+5. INVENTARIO DOS TESTES UNITARIOS
+============================================================
+
+T01 - speed limit and diagonal
+T02 - bounds
+T03 - swept hit and miss
+T04 - stationary collision
+T05 - fixed step
+T06 - catchup cap
+T07 - pool bounded and reused
+T08 - damage immunity and end
+T09 - spawn and autofire
+T10 - reset
+T11 - resize
+T12 - deterministic simulation finite
+
+Todos os 12 testes foram aprovados nas tres
+execucoes registradas.
+
+============================================================
+6. CONSOLIDACAO DOS RESULTADOS
+============================================================
+
+Execucoes registradas: 3
+Testes unitarios distintos: 12
+
+Total acumulado de testes executados: 36
+Total acumulado de testes aprovados: 36
+Total acumulado de testes reprovados: 0
+
+Taxa de aprovacao: 100%
+
+Duracoes registradas:
+
+Execucao historica: 523.610367 ms
+Execucao P06-D: 181.3461 ms
+Execucao P06-E-R06: 402.8314 ms
+
+Duracao media aproximada: 369.26 ms
+
+Resultado consolidado: APROVADO NO ESCOPO TESTADO.
+
+============================================================
+7. LIMITACOES DA VALIDACAO
+============================================================
+
+- As tres execucoes utilizam os mesmos 12 testes.
+
+- A aprovacao acumulada nao representa 36 testes
+  unitarios distintos.
+
+- As duracoes podem variar conforme o ambiente,
+  carga do sistema e versao do Node.js.
+
+- As duracoes dos testes nao representam medicoes
+  de FPS, latencia ou desempenho do jogo.
+
+- Nao foi realizada medicao de cobertura de codigo.
+
+- Os testes nao comprovam ausencia total de defeitos
+  ou vulnerabilidades.
+
+- A validacao manual em dispositivos reais permanece
+  pendente de homologacao completa.
+
+============================================================
+8. PARECER TECNICO
+============================================================
+
+Os testes unitarios do nucleo de simulacao foram
+aprovados nas tres execucoes registradas.
+
+Nao foram observadas falhas nos casos testados.
+
+A reorganizacao modular e a correcao dos testes de
+navegador nao produziram falhas detectadas pelos
+testes unitarios executados.
+
+Fonte das evidencias:
+
+Registro TAP original e resultados do terminal
+PowerShell apresentados pelo responsavel durante
+a auditoria tecnica.
+
+Este complemento consolida os resultados registrados.
+Nao representa uma nova execucao dos testes.
+
+Situacao comercial do projeto: NAO HOMOLOGADO.
+
+============================================================
+FIM DO REGISTRO COMPLEMENTAR
+============================================================

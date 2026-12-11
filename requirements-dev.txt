@@ -1,0 +1,11 @@
+# Neon Star Defender Reborn
+# Version: 4.0.0-alpha.1
+# Development and browser testing dependencies
+# Validated environment: Windows 11 / Python 3.15.2
+# Validation date: 2026-12-11
+
+# Direct dependency
+playwright==1.66.0
+
+# Transitive dependency recorded in the validated environment
+greenlet==3.5.6
